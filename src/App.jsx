@@ -7,7 +7,7 @@ import { NOT_FOUND, findPage } from './data/pages.js';
 import { usePageChange } from './hooks/usePageChange.js';
 import { useAllowMotion } from './hooks/useReducedMotion.js';
 import { useLocation } from './lib/router.js';
-import { AboutPage, ActivitiesPage, ActivityPage, ApproachPage, ContactPage, HomePage, NotFoundPage } from './pages/index.jsx';
+import { AboutPage, ActivitiesPage, ActivityPage, ApproachPage, ContactPage, HomePage, NotFoundPage, PrivacyPage } from './pages/index.jsx';
 
 /* Page component for each path in data/pages.js. */
 const VIEWS = {
@@ -15,7 +15,8 @@ const VIEWS = {
   '/about/': AboutPage,
   '/activities/': ActivitiesPage,
   '/approach/': ApproachPage,
-  '/contact/': ContactPage
+  '/contact/': ContactPage,
+  '/privacy/': PrivacyPage
 };
 
 export default function App() {

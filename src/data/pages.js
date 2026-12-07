@@ -51,6 +51,15 @@ export const ACTIVITY_PAGES = [
   activityPage('electricity-infrastructure', 'Electricity Infrastructure', 'Everis’s selected investments in transmission, distribution and related electricity infrastructure.')
 ];
 
+/* Legal pages: linked from the footer, outside the navigation. */
+export const LEGAL_PAGES = [
+  {
+    path: '/privacy/',
+    title: 'Privacy Policy — Everis',
+    description: 'How Everis collects, uses and protects personal information submitted through this website, and your rights.'
+  }
+];
+
 export const NOT_FOUND = {
   path: '/404.html',
   title: 'Page not found — Everis',
@@ -58,4 +67,4 @@ export const NOT_FOUND = {
 };
 
 /** The page for a normalised path (see normalizePath in lib/router.js), or undefined. */
-export const findPage = path => [...PAGES, ...ACTIVITY_PAGES].find(page => page.path === path);
+export const findPage = path => [...PAGES, ...ACTIVITY_PAGES, ...LEGAL_PAGES].find(page => page.path === path);

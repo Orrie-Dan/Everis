@@ -43,6 +43,7 @@ export default function Footer({ inert }) {
               ))}
             </ul>
           )}
+          <Link to="/privacy/">Privacy policy</Link>
           {isValidMeasurementId(SITE.analyticsId) && (
             <button type="button" className="footer-cookie-settings" onClick={() => openConsentSettings()}>Cookie settings</button>
           )}

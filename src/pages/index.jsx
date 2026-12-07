@@ -13,11 +13,21 @@ import Overview from '../components/Overview.jsx';
 import PageHero from '../components/PageHero.jsx';
 import Partnerships from '../components/Partnerships.jsx';
 import Philosophy from '../components/Philosophy.jsx';
+import Privacy from '../components/Privacy.jsx';
 import Responsibility from '../components/Responsibility.jsx';
 import { useEnquiry } from '../context/enquiry-context.js';
 import { ACTIVITIES, CTA_TOPICS, pad } from '../data/content.js';
 
 /* One component per page. Paths and titles live in data/pages.js. */
+
+export function PrivacyPage() {
+  return (
+    <>
+      <PageHero num="—" kicker="Legal" title={<>Privacy <em>policy.</em></>} intro="How we handle the personal information you share with us through this website." />
+      <Privacy />
+    </>
+  );
+}
 
 export function HomePage() {
   return (

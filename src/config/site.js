@@ -17,8 +17,8 @@ export const SITE = {
   /* GA4 measurement ID (G-XXXXXXX) from the VITE_GA_MEASUREMENT_ID build variable. Empty keeps analytics off;
      when set, a consent banner appears and Google Analytics loads only after the visitor accepts. */
   analyticsId: import.meta.env.VITE_GA_MEASUREMENT_ID || '',
-  /* Privacy policy URL linked from the consent banner. Leave empty until a policy is published. */
-  privacyUrl: ''
+  /* Privacy policy URL linked from the consent banner and the enquiry form. */
+  privacyUrl: '/privacy/'
 };
 
 /** The configured Formspree endpoint, or '' when it is missing or not a Formspree form URL. */

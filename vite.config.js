@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { pageFile, pageHtml, robotsTxt, sitemapXml } from './build/page-html.js';
-import { ACTIVITY_PAGES, NOT_FOUND, PAGES } from './src/data/pages.js';
+import { ACTIVITY_PAGES, LEGAL_PAGES, NOT_FOUND, PAGES } from './src/data/pages.js';
 
 /* Public site address for canonical links, share tags, robots.txt and the sitemap.
    Override with VITE_SITE_URL (e.g. in .env.production or the host's environment). */
@@ -18,7 +18,7 @@ function pageEntries(siteUrl) {
     apply: 'build',
     async writeBundle({ dir }) {
       const html = await readFile(join(dir, 'index.html'), 'utf8');
-      const pages = [...PAGES, ...ACTIVITY_PAGES, NOT_FOUND];
+      const pages = [...PAGES, ...ACTIVITY_PAGES, ...LEGAL_PAGES, NOT_FOUND];
       for (const page of pages) {
         const file = join(dir, pageFile(page.path));
         await mkdir(dirname(file), { recursive: true });

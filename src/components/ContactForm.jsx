@@ -98,7 +98,8 @@ export default function ContactForm({ site = SITE }) {
 
   const submitLabel = endpoint ? (sending ? 'Sending…' : 'Send enquiry') : email ? 'Prepare email' : 'Download enquiry';
   const help = 'Fields marked * are required. Please do not include confidential information at this stage.'
-    + (endpoint ? ' Enquiries are delivered to Everis by email through our form provider, Formspree.' : '');
+    + (endpoint ? ' Enquiries are delivered to Everis by email through our form provider, Formspree.' : '')
+    + ' See our privacy policy for how we use your information.';
 
   const invalidProps = name => ({
     'aria-invalid': errorFor(name) ? 'true' : undefined,
