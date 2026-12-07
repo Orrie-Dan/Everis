@@ -1,5 +1,6 @@
 import { SITE, getSocialLinks } from '../config/site.js';
 import { FOOTER_LINKS } from '../data/content.js';
+import { isValidMeasurementId, openConsentSettings } from '../lib/analytics.js';
 import { contactEntries } from '../lib/contact.jsx';
 import Link from './Link.jsx';
 
@@ -41,6 +42,9 @@ export default function Footer({ inert }) {
                 </li>
               ))}
             </ul>
+          )}
+          {isValidMeasurementId(SITE.analyticsId) && (
+            <button type="button" className="footer-cookie-settings" onClick={() => openConsentSettings()}>Cookie settings</button>
           )}
           <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>

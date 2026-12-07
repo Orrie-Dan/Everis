@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { SITE, getFormEndpoint } from '../config/site.js';
 import { useEnquiry } from '../context/enquiry-context.js';
 import { INTEREST_OPTIONS } from '../data/content.js';
+import { trackEvent } from '../lib/analytics.js';
 import { LIMITS, buildMailtoUrl, downloadEnquiry, sendEnquiry, validateEnquiry, validateField } from '../lib/enquiry.js';
 import { Arrow } from './Kicker.jsx';
 
@@ -75,6 +76,7 @@ export default function ContactForm({ site = SITE }) {
       say('Sending your enquiry…');
       try {
         await sendEnquiry(endpoint, values);
+        trackEvent('generate_lead', { form: 'enquiry', interest: values.interest || 'unspecified' });
         onSent();
       } catch {
         say(`Your enquiry could not be sent. Please check your connection and try again${email ? `, or email us at ${email}` : ''}.`, true);
@@ -85,6 +87,7 @@ export default function ContactForm({ site = SITE }) {
     }
 
     if (email) {
+      trackEvent('contact_click', { method: 'email', source: 'enquiry_form' });
       window.location.href = buildMailtoUrl(email, values);
       say('Your email application should now open with the enquiry ready to send.');
       return;

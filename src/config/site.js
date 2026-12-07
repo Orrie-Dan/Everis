@@ -13,7 +13,12 @@ export const SITE = {
   ],
   /* Formspree endpoint that delivers the enquiry form by email, e.g. 'https://formspree.io/f/abcdwxyz'.
      The form ID is public by design. When set, it takes priority over the email draft and the download. */
-  formEndpoint: ''
+  formEndpoint: '',
+  /* GA4 measurement ID (G-XXXXXXX) from the VITE_GA_MEASUREMENT_ID build variable. Empty keeps analytics off;
+     when set, a consent banner appears and Google Analytics loads only after the visitor accepts. */
+  analyticsId: import.meta.env.VITE_GA_MEASUREMENT_ID || '',
+  /* Privacy policy URL linked from the consent banner. Leave empty until a policy is published. */
+  privacyUrl: ''
 };
 
 /** The configured Formspree endpoint, or '' when it is missing or not a Formspree form URL. */

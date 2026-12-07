@@ -519,6 +519,8 @@ h1 em, h2 em { font-style: normal; color: var(--blue); }
 .footer-nav ul { display: grid; gap: 10px; }
 .footer-nav a, .footer-link, .footer-bottom a { color: rgba(255, 255, 255, .8); transition: color .3s var(--ease); }
 .footer-nav a:hover, .footer-link:hover, .footer-bottom a:hover { color: var(--amber); }
+.footer-cookie-settings { padding: 0; border: 0; background: none; font: inherit; color: rgba(255, 255, 255, .8); cursor: pointer; transition: color .3s var(--ease); }
+.footer-cookie-settings:hover { color: var(--amber); }
 .footer-contact { display: grid; gap: 14px; align-content: start; }
 .footer-contact address { font-style: normal; color: rgba(255, 255, 255, .8); }
 .footer-mark {
@@ -621,7 +623,7 @@ h1 em, h2 em { font-style: normal; color: var(--blue); }
   /* Touch targets: at least 44px tall without changing the visual rhythm much */
   .wordmark { padding: 12px 0; margin: -12px 0; }
   .footer-nav ul { gap: 0; }
-  .footer-nav a, .footer-link, .footer-bottom a { display: inline-block; padding: 12px 0; }
+  .footer-nav a, .footer-link, .footer-bottom a, .footer-cookie-settings { display: inline-block; padding: 12px 0; }
   .footer-contact { gap: 2px; }
 }
 
